@@ -1,0 +1,43 @@
+[
+  {
+    "product_name": "华为主控UMPTg3",
+    "offers": [
+      {
+        "supplier": "骞Sir（老兵通信）",
+        "price": "无",
+        "amount": "大量",
+        "_source_dates": [
+          "2026-02-12"
+        ],
+        "_source_date_max": "2026-02-12",
+        "_original_messages": [
+          "华为主控UMPTg3，不分好坏，有货的联系，年前大量采购一批[抱拳]",
+          "[图片]"
+        ],
+        "_source_indices": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "product_name": "A100",
+    "offers": [
+      {
+        "supplier": "顾建军",
+        "price": "无",
+        "amount": "64台",
+        "_source_dates": [
+          "2026-02-12"
+        ],
+        "_source_date_max": "2026-02-12",
+        "_original_messages": [
+          "64台A100 谁还有机器"
+        ],
+        "_source_indices": [
+          0
+        ]
+      }
+    ]
+  }
+]

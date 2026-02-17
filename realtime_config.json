@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "span_days": 2,
+  "refresh_interval_sec": 60,
+  "mode": "multi",
+  "dsn": "postgresql://postgres:cfzs123@192.168.1.188:5432/postgres",
+  "selected_dsns": [
+    "postgresql://postgres:cfzs123@192.168.1.4:5432/chat_records_pg",
+    "postgresql://postgres:cfzs123@192.168.1.188:5432/postgres"
+  ],
+  "history": [
+    "postgresql://postgres:cfzs123@192.168.1.4:5432/chat_records_pg",
+    "postgresql://postgres:cfzs123@192.168.1.188:5432/postgres"
+  ]
+}

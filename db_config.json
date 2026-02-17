@@ -1,0 +1,12 @@
+{
+  "dsn": "postgresql://postgres:cfzs123@192.168.1.4:5432/chat_records_pg",
+  "history": [
+    "postgresql://postgres:cfzs123@192.168.1.4:5432/chat_records_pg",
+    "postgresql://postgres:cfzs123@192.168.1.188:5432/postgres"
+  ],
+  "mode": "multi",
+  "selected_dsns": [
+    "postgresql://postgres:cfzs123@192.168.1.4:5432/chat_records_pg",
+    "postgresql://postgres:cfzs123@192.168.1.188:5432/postgres"
+  ]
+}

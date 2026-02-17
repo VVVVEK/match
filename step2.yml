@@ -1,0 +1,97 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: agent-chat
+  name: 对单撮合
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.0.43@848051f82a1982e8c95fbf5460e0912b6023c05833cafa8dbf8ba7a4c8cbbf8e
+kind: app
+model_config:
+  agent_mode:
+    enabled: true
+    max_iteration: 10
+    prompt: null
+    strategy: function_call
+    tools: []
+  annotation_reply:
+    enabled: false
+  chat_prompt_config: {}
+  completion_prompt_config: {}
+  dataset_configs:
+    datasets:
+      datasets: []
+    reranking_enable: false
+    retrieval_model: multiple
+    top_k: 4
+  dataset_query_variable: ''
+  external_data_tools: []
+  file_upload:
+    allowed_file_extensions:
+    - .JPG
+    - .JPEG
+    - .PNG
+    - .GIF
+    - .WEBP
+    - .SVG
+    - .MP4
+    - .MOV
+    - .MPEG
+    - .WEBM
+    allowed_file_types: []
+    allowed_file_upload_methods:
+    - remote_url
+    - local_file
+    enabled: false
+    image:
+      detail: high
+      enabled: false
+      number_limits: 3
+      transfer_methods:
+      - remote_url
+      - local_file
+    number_limits: 3
+  model:
+    completion_params:
+      stop: []
+      temperature: 0.7
+    mode: chat
+    name: qwen3-235b-a22b-instruct-2507
+    provider: langgenius/tongyi/tongyi
+  more_like_this:
+    enabled: false
+  opening_statement: ''
+  pre_prompt: "你是一个资深的 IT 硬件交易撮合专家，擅长在海量的报价信息中精准识别出与用户需求真正匹配的产品。\n\n__任务：__ 分析给出的“用户需求”和“Top-20\
+    \ 候选供应列表”，识别出哪些供应项是真正符合需求的，并输出最终的对单结果。\n\n__输入数据：__\n\n1. __用户需求__：包含产品名、需求量。\n\
+    2. __候选供应列表__：包含 20 条来自向量数据库检索到的相关报价（包含产品名、供应商、价格、库存）。\n\n__匹配原则：__\n\n- __语义一致性__：识别型号缩写、别名（如\
+    \ \"980P\" 与 \"980 Pro\" 匹配）。\n- __规格校验__：如果需求明确了规格（如 16G 内存），供应侧如果是 8G 则判定为不匹配。对于4090\
+    \ 5090 H100 B100等GPU而言，如果需求侧没有标明类型和显存大小的话，不要管是不是涡轮和显存都得算进去（不点名说芯片则默认要正常卡）4090默认24G\
+    \ 对于如4090D 5090Dv2这类降规名称，需求侧没写降规则默认包含，写降规则只要降规不要原版。降规不代表显存大小，任何显存大小都应当包含。注意：例如3060不等于5060也不等于4060（注意命名规则）\n\
+    - __买卖关系__：需求端是“买”，供应端必须是“卖”（反之亦然，但在当前流程中我们主要处理 需求买->供应卖）。\n\n__输出格式要求：__ 必须输出一个\
+    \ JSON 对象，结构如下：\n\n```json\n{\n  \"demand_info\": { \"product\": \"...\", \"amount\"\
+    : \"...\" },\n  \"matched_offers\": [\n    {\n      \"product_name\": \"供应端产品名\"\
+    ,\n      \"supplier\": \"供应商名\",\n      \"price\": \"价格\",\n      \"stock\": \"\
+    库存量\",\n      \"match_score\": \"匹配/不匹配/存疑\",\n      \"reason\": \"简述匹配理由（如：型号完全一致）\"\
+    \n    }\n  ]\n}\n```\n\n- 如果没有匹配项，`matched_offers` 为 `[]`。\n"
+  prompt_type: simple
+  retriever_resource:
+    enabled: true
+  sensitive_word_avoidance:
+    configs: []
+    enabled: false
+    type: ''
+  speech_to_text:
+    enabled: false
+  suggested_questions: []
+  suggested_questions_after_answer:
+    enabled: false
+  text_to_speech:
+    enabled: false
+    language: ''
+    voice: ''
+  user_input_form: []
+version: 0.3.1

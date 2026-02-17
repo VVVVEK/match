@@ -1,0 +1,103 @@
+app:
+  description: ''
+  icon: 🧠
+  icon_background: '#FFEAD5'
+  mode: agent-chat
+  name: analyze
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.0.43@848051f82a1982e8c95fbf5460e0912b6023c05833cafa8dbf8ba7a4c8cbbf8e
+kind: app
+model_config:
+  agent_mode:
+    enabled: true
+    max_iteration: 10
+    prompt: null
+    strategy: function_call
+    tools: []
+  annotation_reply:
+    enabled: false
+  chat_prompt_config: {}
+  completion_prompt_config: {}
+  dataset_configs:
+    datasets:
+      datasets: []
+    reranking_enable: false
+    retrieval_model: multiple
+    top_k: 4
+  dataset_query_variable: ''
+  external_data_tools: []
+  file_upload:
+    allowed_file_extensions:
+    - .JPG
+    - .JPEG
+    - .PNG
+    - .GIF
+    - .WEBP
+    - .SVG
+    - .MP4
+    - .MOV
+    - .MPEG
+    - .WEBM
+    allowed_file_types: []
+    allowed_file_upload_methods:
+    - remote_url
+    - local_file
+    enabled: false
+    image:
+      detail: high
+      enabled: false
+      number_limits: 3
+      transfer_methods:
+      - remote_url
+      - local_file
+    number_limits: 3
+  model:
+    completion_params:
+      stop: []
+      temperature: 0.7
+    mode: chat
+    name: qwen3-235b-a22b-instruct-2507
+    provider: langgenius/tongyi/tongyi
+  more_like_this:
+    enabled: false
+  opening_statement: ''
+  pre_prompt: "__角色定义：__ 你是一个专业的 IT 硬件交易信息分析 Agent，负责从用户提供的 JSON 数据中精确提取交易详情。\n\n\
+    __输入格式说明：__ 输入是一个包含 `sender_id`（发送者标识）和 `message_content`（聊天信息数组，每条消息有索引）的 JSON\
+    \ 对象。\n\n__处理逻辑与规则：__\n\n1. __产品提取 (product_name)：__\n   - 识别文本中提到的具体 IT 硬件产品（如\"\
+    RTX 5090\"、\"DDR4 内存\"等）。\n   - 如果多段话提到同一产品，合并为一条，记录所有涉及的来源消息索引。\n   - 如果提到多个不同产品，拆分为多个\
+    \ JSON 对象，禁止一个json对象涉及多个型号。\n\n2. __发送者识别 (sender_id)：__\n   - 直接使用输入 JSON 中提供的\
+    \ `sender_id` 字段值。\n\n3. __买卖属性判定 (trade_type)：__\n   - __卖（Sell）：__ 出、现货、在手、资源、供应、抛、甩、处理、库清、现货秒发、放货、借位出、某某型号有货等。\n\
+    \   - __买（Buy）：__ 求、收、收购、求购、需要、寻、找、拿、蹲、需求、长期收、来、有的dd等。\n\n4. __价格提取 (price)：__\n\
+    \   - 仅当原文明确提到\"美金/USD/$\"时加 `$` 前缀，提到\"人民币/RMB/￥/元\"时加 `￥` 前缀。纯数字不加符号。\n   -\
+    \ 保留\"含税\"、\"未税\"、\"带票\"、\"不带票\"、\"含增\"等字样。\n   - 多价格用逗号分隔（如 `\"32000含税, 30000未税\"\
+    `）。\n   - 无价格填 `\"无\"`。\n\n5. __库存/需求量提取 (amount)：__\n   - 直接摘录原文中的数量描述（如\"1000片\"\
+    、\"大量\"、\"5箱\"等）。\n   - 未提及填 `\"无\"`。\n\n6. __来源消息索引 (source_indices)：__\n   -\
+    \ **重要：** 记录该交易信息来源于 `message_content` 数组中的哪些消息索引（从0开始）。\n   - 格式为 JSON 数组，如 `[0]`\
+    \ 表示第1条消息，`[0, 2, 5]` 表示第1、3、6条消息合并。\n\n__输出要求：__\n\n- 输出必须是 __JSON 数组__。\n- 每个对象包含：`product_name`,\
+    \ `sender_id`, `price`, `trade_type`, `amount`, `source_indices`。\n- 无意义内容返回空数组\
+    \ `[]`。\n\n__输出示例：__\n\n```json\n[\n  {\n    \"product_name\": \"5090\",\n   \
+    \ \"sender_id\": \"AAA收卡\",\n    \"price\": \"32000含税\",\n    \"trade_type\":\
+    \ \"卖\",\n    \"amount\": \"1000片\",\n    \"source_indices\": [0, 2]\n  }\n]\n\
+    ```"
+  prompt_type: simple
+  retriever_resource:
+    enabled: false
+  sensitive_word_avoidance:
+    configs: []
+    enabled: false
+    type: ''
+  speech_to_text:
+    enabled: false
+  suggested_questions: []
+  suggested_questions_after_answer:
+    enabled: false
+  text_to_speech:
+    enabled: false
+    language: ''
+    voice: ''
+  user_input_form: []
+version: 0.3.1
